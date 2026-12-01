@@ -1,5 +1,9 @@
+# Covered by root .gitignore — keep this file as a safety net
 node_modules/
 .next/
-.env.local
 out/
+.env
+.env.*
+!.env.example
 *.log
+*.tsbuildinfo

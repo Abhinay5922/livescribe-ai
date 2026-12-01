@@ -1,4 +1,7 @@
+# Covered by root .gitignore — keep this file as a safety net
 node_modules/
 .env
-dist/
+.env.*
+!.env.example
+data/
 *.log
