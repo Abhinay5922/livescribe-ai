@@ -1,0 +1,24 @@
+services:
+  - type: web
+    name: livescribe-ai-backend
+    runtime: node
+    rootDir: backend
+    buildCommand: npm install
+    startCommand: npm start
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: PORT
+        value: 10000
+      - key: FRONTEND_URL
+        sync: false        # fill in after Vercel deploy
+      - key: AI_PROVIDER
+        value: groq
+      - key: GROQ_API_KEY
+        sync: false        # paste your key in Render dashboard
+      - key: DATA_DIR
+        value: /var/data/lectures
+    disk:
+      name: lectures-data
+      mountPath: /var/data
+      sizeGB: 1
