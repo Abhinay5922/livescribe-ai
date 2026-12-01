@@ -30,6 +30,10 @@ next-env.d.ts
 dist/
 build/
 
+# ── Editor ────────────────────────────────────────────────────────────────────
+.vscode/
+.idea/
+
 # ── Lecture data (local user data, not source code) ──────────────────────────
 backend/data/
 
@@ -40,11 +44,9 @@ yarn-debug.log*
 yarn-error.log*
 .pnpm-debug.log*
 
-# ── OS / Editor ───────────────────────────────────────────────────────────────
+# ── OS ────────────────────────────────────────────────────────────────────────
 .DS_Store
 Thumbs.db
-.vscode/
-.idea/
 *.swp
 *.swo
 
