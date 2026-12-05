@@ -2,8 +2,15 @@ import OpenAI from 'openai';
 
 // ─── Client factory ───────────────────────────────────────────────────────────
 
+// Auto-detect provider: if GROQ_API_KEY is set, use Groq regardless of AI_PROVIDER
+const getProvider = () => {
+  if (process.env.GROQ_API_KEY) return 'groq';
+  if (process.env.GEMINI_API_KEY) return 'gemini';
+  return process.env.AI_PROVIDER || 'openai';
+};
+
 const getClient = () => {
-  const provider = process.env.AI_PROVIDER || 'openai';
+  const provider = getProvider();
   if (provider === 'groq') {
     return new OpenAI({
       apiKey: process.env.GROQ_API_KEY,
@@ -20,14 +27,13 @@ const getClient = () => {
 };
 
 const getChatModel = () => {
-  const provider = process.env.AI_PROVIDER || 'openai';
+  const provider = getProvider();
   return { groq: 'openai/gpt-oss-20b', gemini: 'gemini-1.5-flash', openai: 'gpt-4o-mini' }[provider] || 'gpt-4o-mini';
 };
 
 // Whether the current provider supports response_format: json_object
 const supportsJsonMode = () => {
-  const provider = process.env.AI_PROVIDER || 'openai';
-  // gpt-oss-20b does NOT support json_object mode — parse manually
+  const provider = getProvider();
   return provider === 'openai' || provider === 'gemini';
 };
 

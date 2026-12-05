@@ -1,7 +1,14 @@
 import OpenAI from 'openai';
 
+// Auto-detect provider: if GROQ_API_KEY is set, use Groq regardless of AI_PROVIDER
+const getProvider = () => {
+  if (process.env.GROQ_API_KEY) return 'groq';
+  if (process.env.GEMINI_API_KEY) return 'gemini';
+  return process.env.AI_PROVIDER || 'openai';
+};
+
 const getClient = () => {
-  const provider = process.env.AI_PROVIDER || 'openai';
+  const provider = getProvider();
   if (provider === 'groq') {
     return new OpenAI({
       apiKey: process.env.GROQ_API_KEY,
@@ -12,8 +19,7 @@ const getClient = () => {
 };
 
 const getModel = () => {
-  const provider = process.env.AI_PROVIDER || 'openai';
-  return provider === 'groq' ? 'whisper-large-v3-turbo' : 'whisper-1';
+  return getProvider() === 'groq' ? 'whisper-large-v3-turbo' : 'whisper-1';
 };
 
 /**
