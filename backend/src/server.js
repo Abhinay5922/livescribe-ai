@@ -76,6 +76,11 @@ const PORT = process.env.PORT || 5000;
 
 initStorage(); // Create data folder if needed
 
+// Log env status on startup (no actual key values)
+console.log(`🔑 AI Provider: ${process.env.AI_PROVIDER || 'not set'}`);
+console.log(`🔑 GROQ_API_KEY: ${process.env.GROQ_API_KEY ? 'SET ✅' : 'MISSING ❌'}`);
+console.log(`🔑 OPENAI_API_KEY: ${process.env.OPENAI_API_KEY ? 'SET ✅' : 'MISSING ❌'}`);
+
 httpServer.listen(PORT, () => {
   console.log(`🚀 Server running on http://localhost:${PORT}`);
   console.log(`📡 WebSocket ready on ws://localhost:${PORT}`);
