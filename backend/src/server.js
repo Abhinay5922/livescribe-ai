@@ -80,6 +80,7 @@ initStorage(); // Create data folder if needed
 console.log(`🔑 AI Provider: ${process.env.AI_PROVIDER || 'not set'}`);
 console.log(`🔑 GROQ_API_KEY: ${process.env.GROQ_API_KEY ? 'SET ✅' : 'MISSING ❌'}`);
 console.log(`🔑 OPENAI_API_KEY: ${process.env.OPENAI_API_KEY ? 'SET ✅' : 'MISSING ❌'}`);
+console.log(`🚀 Build version: 5 — auto-detect provider active`);
 
 httpServer.listen(PORT, () => {
   console.log(`🚀 Server running on http://localhost:${PORT}`);
